@@ -13,24 +13,13 @@ IX = dict(
 import re
 from IPython.display  import HTML
 
-# --- helpers ---
-def make_task_id(track, kind, module, task):
-    return f'{track}_{kind}_{module}_{task}'.lower()          # a_task_1_1 · b_job_task_1_1
-
-def slugify(s):
-    s = re.sub(r'\s*\(.*?\)', '', s)
-    return re.sub(r'\W+', '_', s.lower()).strip('_')
-
-def make_snippet_id(task_id, action):
-    return f'{task_id}_{slugify(action)}'          # a_task_1_1_data_test
-
 # overall .................................................................................................
 
 FONT = "system-ui,-apple-system,'Segoe UI',sans-serif"
 
 THEMES = { # Track A, Track B, Neutral
     'a': dict(
-        head_bg='#EEF2F7', head_fg='#475569', rule='#64748B',
+        head_bg='#EEF2F7', head_fg='#475569', muted_fg='#94A3B8', rule='#64748B',
         body_bg='#F8FAFC', body_fg='#1E293B', zebra='#F1F5F9', hover='#E2E8F0',
         ban_fg ='#1E293B', ban_sub='#475569', ban_line='#CBD5E1',
         bar   ='linear-gradient(180deg,#64748B,#334155)',
@@ -39,7 +28,7 @@ THEMES = { # Track A, Track B, Neutral
         warn='#B45309', warn_bg='rgba(180,83,9,.10)', ok='#0F766E', ok_bg='rgba(15,118,110,.10)',
     ),
     'b': dict(
-        head_bg='#07142A', head_fg='#C8A24A', rule='#C8A24A',
+        head_bg='#07142A', head_fg='#C8A24A', muted_fg='#9FB0C8', rule='#C8A24A',
         body_bg='#0B1B33', body_fg='#F4EFE3', zebra='#0E2240', hover='#142C50',
         ban_fg ='#F4EFE3', ban_sub='#B9C2D3', ban_line='#1E3354',
         bar    ='linear-gradient(180deg,#E4C77B 0%,#C8A24A 50%,#8F6F2A 100%)',
@@ -48,7 +37,7 @@ THEMES = { # Track A, Track B, Neutral
         warn='#F2A38C', warn_bg='rgba(242,163,140,.14)', ok='#7FD1C0', ok_bg='rgba(127,209,192,.14)',
     ),
     'n': dict(
-        head_bg='#D5DEEA', head_fg='#14233B', rule='#4A5B75',
+        head_bg='#D5DEEA', head_fg='#14233B', muted_fg='#94A3B8', rule='#4A5B75',
         body_bg='#EAF0F7', body_fg='#14233B', zebra='#E1E8F2', hover='#D5DEEA',
         ban_fg ='#14233B', ban_sub='#4A5B75', ban_line='#C3CEDC',
         bar    ='linear-gradient(180deg,#6B7C95,#14233B)',
@@ -59,17 +48,21 @@ THEMES = { # Track A, Track B, Neutral
 }
 
 TRACK_CSS = '<style>' + ''.join(
-    f".t-{k}{{--bg:{t['body_bg']};--fg:{t['body_fg']};--hbg:{t['head_bg']};--hfg:{t['head_fg']};"
+    f".t-{k}{{--bg:{t['body_bg']};--fg:{t['body_fg']};--hbg:{t['head_bg']};--hfg:{t['head_fg']};--mfg:{t['muted_fg']};"
     f"--cd:{t['zebra']};--ln:{t['line']};--rl:{t['rule']};--bar:{t['bar']};--ban:{t['ban_bg']};"
     f"--bt:{t['ban_fg']};--bs:{t['ban_sub']};--bl:{t['ban_line']};--bsh:{t['shadow']}}}"
     for k, t in THEMES.items()
 ) + """
 :is(.t-a,.t-b,.t-n) :is(h1,h2,h3,h4,h5,h6){color:var(--hfg)!important}
 :is(.t-a,.t-b,.t-n) :is(code,pre){background:var(--cd)!important;color:var(--fg)!important;border:1px solid var(--ln);border-radius:4px}
+:is(.t-a,.t-b,.t-n) li{margin:.15em 0}
+:is(.t-a,.t-b,.t-n) li>p{margin:0}
 :is(.t-a,.t-b,.t-n) code{padding:.1em .35em;font-size:.92em}
 :is(.t-a,.t-b,.t-n) pre{padding:10px 12px;overflow:auto}
 :is(.t-a,.t-b,.t-n) pre code{background:none!important;border:0;padding:0}
 :is(.t-a,.t-b,.t-n) pre code *{color:inherit!important}
+:is(.t-a,.t-b,.t-n).card>:first-child{margin-top:0!important}
+:is(.t-a,.t-b,.t-n).card>:last-child{margin-bottom:0!important}
 :is(.t-a,.t-b,.t-n).card{background:var(--bg);color:var(--fg);border:1px solid var(--ln);border-radius:8px;
                     box-shadow:inset 4px 0 0 var(--rl);padding:16px 20px;margin:12px 0}
 .bn{position:relative;display:block;flex-direction:column;margin:0 0 12px;padding:16px 22px 16px 30px;
@@ -103,6 +96,7 @@ TRACK_CSS = '<style>' + ''.join(
 .qa b{flex:none;padding:.1em .7em;border:1px solid var(--rl);border-radius:999px;
       color:var(--hfg);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
 .qa img{height:1.1em;width:auto;vertical-align:-.15em;margin:0 .3em}
+.qa-icon { font-size: 26px; }
 .hd{font:300 24px/1.2 system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--fg);margin:.2em 0 .7em}
 .hd small{font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--hfg);border:1px solid var(--ln);
           border-radius:999px;padding:.1em .7em;margin-left:.6em;vertical-align:middle}
@@ -113,6 +107,8 @@ TRACK_CSS = '<style>' + ''.join(
 .kpi small{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--hfg)}
 .kpi b{display:block;font-size:22px;font-weight:600;color:var(--fg)}
 .kpi span{font-size:12px;opacity:.75}
+.pill{font-size:.5em;font-weight:600;letter-spacing:.04em;color:var(--hfg);border:1px solid var(--ln);
+      border-radius:999px;padding:.1em .7em;margin-left:.6em;vertical-align:middle;white-space:nowrap}
 </style>"""
 
 display(HTML(TRACK_CSS))
