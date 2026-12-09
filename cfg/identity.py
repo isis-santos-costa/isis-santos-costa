@@ -11,7 +11,7 @@ IX = dict(
 
 # --- libraries ---
 import re
-from IPython.display  import HTML
+from IPython.display import HTML
 
 # overall .................................................................................................
 
@@ -51,11 +51,13 @@ THEMES = { # Track A, Track B, Neutral
 }
 
 TRACK_CSS = '<style>' + ''.join(
-    f".t-{k}{{--bg:{t['body_bg']};--fg:{t['body_fg']};--hbg:{t['head_bg']};--hfg:{t['head_fg']};--mfg:{t['muted_fg']};"
+    f".t-{k}{{"
+    f"--bg:{t['body_bg']};--fg:{t['body_fg']};--hbg:{t['head_bg']};--hfg:{t['head_fg']};--mfg:{t['muted_fg']};"
     f"--cd:{t['zebra']};--ln:{t['line']};--rl:{t['rule']};--bar:{t['bar']};--ban:{t['ban_bg']};"
-    f"--bt:{t['ban_fg']};--bs:{t['ban_sub']};--bl:{t['ban_line']};--bsh:{t['shadow']}}}"
-    f"--warn:{t['warn']};--warnbg:{t['warn_bg']}"
-    f"--acc:{t['accent']};--accbg:{t['accent_bg']}"
+    f"--bt:{t['ban_fg']};--bs:{t['ban_sub']};--bl:{t['ban_line']};--bsh:{t['shadow']};"
+    f"--warn:{t['warn']};--warnbg:{t['warn_bg']};"
+    f"--acc:{t['accent']};--accbg:{t['accent_bg']};"
+    f"}}"
     for k, t in THEMES.items()
 ) + """
 :is(.t-a,.t-b,.t-n) :is(h1,h2,h3,h4,h5,h6){color:var(--hfg)!important}
