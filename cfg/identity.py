@@ -5,9 +5,9 @@ TRACKS = {
       'a': 'First principles, from scratch'
     , 'b': 'Enterprise-grade, off the shelf'
 }
-IX = {
-    'bg': '#EAF0F7', 'fg': '#14233B', 'muted': '#4A5B75', 'head_bg': '#D5DEEA', 'head_fg': '#14233B', 'line': '#C3CEDC', 'link': '#1D4ED8'
-}
+IX = dict(
+    bg='#EAF0F7', fg='#14233B', muted='#4A5B75', head_bg='#D5DEEA', head_fg='#14233B', line='#C3CEDC', link='#1D4ED8'
+)
 
 # --- libraries ---
 from IPython.display import HTML, display
@@ -17,36 +17,36 @@ from IPython.display import HTML, display
 FONT = "system-ui,-apple-system,'Segoe UI',sans-serif"
 
 THEMES = { # Track A, Track B, Neutral
-    'a': {
-        'head_bg': '#EEF2F7', 'head_fg': '#475569', 'muted_fg': '#94A3B8', 'rule': '#64748B',
-        'body_bg': '#F8FAFC', 'body_fg': '#1E293B', 'zebra': '#F1F5F9', 'hover': '#E2E8F0',
-        'ban_fg': '#1E293B', 'ban_sub': '#475569', 'ban_line': '#CBD5E1',
-        'bar': 'linear-gradient(180deg,#64748B,#334155)',
-        'ban_bg': 'linear-gradient(135deg,#F8FAFC 0%,#EEF2F7 100%)',
-        'line': '#E2E8F0',    'outer': '#CBD5E1',   'shadow': '0 1px 3px rgba(15,23,42,.10)',
-        'warn': '#A16207', 'warn_bg': 'rgba(161,98,7,.10)', 'ok': '#0F766E', 'ok_bg': 'rgba(15,118,110,.10)',
-        'accent': '#C2573A', 'accent_bg': 'rgba(194,87,58,.10)',
-    },
-    'b': {
-        'head_bg': '#07142A', 'head_fg': '#C8A24A', 'muted_fg': '#9FB0C8', 'rule': '#C8A24A',
-        'body_bg': '#0B1B33', 'body_fg': '#F4EFE3', 'zebra': '#0E2240', 'hover': '#142C50',
-        'ban_fg': '#F4EFE3', 'ban_sub': '#B9C2D3', 'ban_line': '#1E3354',
-        'bar': 'linear-gradient(180deg,#E4C77B 0%,#C8A24A 50%,#8F6F2A 100%)',
-        'ban_bg': 'linear-gradient(135deg,#0B1B33 0%,#07142A 100%)',
-        'line': '#1E3354',    'outer': '#1E3354',   'shadow': '0 4px 10px rgba(3,10,25,.35)',
-        'warn': '#F2A38C', 'warn_bg': 'rgba(242,163,140,.14)', 'ok': '#7FD1C0', 'ok_bg': 'rgba(127,209,192,.14)',
-        'accent': '#C8A24A', 'accent_bg': 'rgba(200,162,74,.12)',
-    },
-    'n': {
-        'head_bg': '#D5DEEA', 'head_fg': '#14233B', 'muted_fg': '#94A3B8', 'rule': '#4A5B75',
-        'body_bg': '#EAF0F7', 'body_fg': '#14233B', 'zebra': '#E1E8F2', 'hover': '#D5DEEA',
-        'ban_fg': '#14233B', 'ban_sub': '#4A5B75', 'ban_line': '#C3CEDC',
-        'bar': 'linear-gradient(180deg,#6B7C95,#14233B)',
-        'ban_bg': 'linear-gradient(135deg,#EAF0F7 0%,#DDE5F0 100%)',
-        'line': '#C3CEDC', 'outer': '#C3CEDC', 'shadow': '0 1px 3px rgba(15,23,42,.10)',
-        'warn': '#A16207', 'warn_bg': 'rgba(161,98,7,.10)', 'ok': '#0F766E', 'ok_bg': 'rgba(15,118,110,.10)',
-        'accent': '#C2573A', 'accent_bg': 'rgba(194,87,58,.10)',
-    },
+    'a': dict(
+        head_bg='#EEF2F7', head_fg='#475569', muted_fg='#94A3B8', rule='#64748B',
+        body_bg='#F8FAFC', body_fg='#1E293B', zebra='#F1F5F9', hover='#E2E8F0',
+        ban_fg ='#1E293B', ban_sub='#475569', ban_line='#CBD5E1',
+        bar   ='linear-gradient(180deg,#64748B,#334155)',
+        ban_bg='linear-gradient(135deg,#F8FAFC 0%,#EEF2F7 100%)',
+        line='#E2E8F0',    outer='#CBD5E1',   shadow='0 1px 3px rgba(15,23,42,.10)',
+        warn='#A16207', warn_bg='rgba(161,98,7,.10)', ok='#0F766E', ok_bg='rgba(15,118,110,.10)',
+        accent='#C2573A', accent_bg='rgba(194,87,58,.10)',
+    ),
+    'b': dict(
+        head_bg='#07142A', head_fg='#C8A24A', muted_fg='#9FB0C8', rule='#C8A24A',
+        body_bg='#0B1B33', body_fg='#F4EFE3', zebra='#0E2240', hover='#142C50',
+        ban_fg ='#F4EFE3', ban_sub='#B9C2D3', ban_line='#1E3354',
+        bar    ='linear-gradient(180deg,#E4C77B 0%,#C8A24A 50%,#8F6F2A 100%)',
+        ban_bg='linear-gradient(135deg,#0B1B33 0%,#07142A 100%)',
+        line='#1E3354',    outer='#1E3354',   shadow='0 4px 10px rgba(3,10,25,.35)',
+        warn='#F2A38C', warn_bg='rgba(242,163,140,.14)', ok='#7FD1C0', ok_bg='rgba(127,209,192,.14)',
+        accent='#C8A24A', accent_bg='rgba(200,162,74,.12)',
+    ),
+    'n': dict(
+        head_bg='#D5DEEA', head_fg='#14233B', muted_fg='#94A3B8', rule='#4A5B75',
+        body_bg='#EAF0F7', body_fg='#14233B', zebra='#E1E8F2', hover='#D5DEEA',
+        ban_fg ='#14233B', ban_sub='#4A5B75', ban_line='#C3CEDC',
+        bar    ='linear-gradient(180deg,#6B7C95,#14233B)',
+        ban_bg ='linear-gradient(135deg,#EAF0F7 0%,#DDE5F0 100%)',
+        line='#C3CEDC', outer='#C3CEDC', shadow='0 1px 3px rgba(15,23,42,.10)',
+        warn='#A16207', warn_bg='rgba(161,98,7,.10)', ok='#0F766E', ok_bg='rgba(15,118,110,.10)',
+        accent='#C2573A', accent_bg='rgba(194,87,58,.10)',
+    ),
 }
 
 TRACK_CSS = '<style>' + ''.join(
@@ -118,6 +118,7 @@ TRACK_CSS = '<style>' + ''.join(
 .kpi span{font-size:12px;opacity:.75}
 .pill{font-size:.5em;font-weight:600;letter-spacing:.04em;color:var(--hfg);border:1px solid var(--ln);
       border-radius:999px;padding:.1em .7em;margin-left:.6em;vertical-align:middle;white-space:nowrap}
+.warn{color:var(--warn)!important}
 </style>"""
 
 display(HTML(TRACK_CSS))
