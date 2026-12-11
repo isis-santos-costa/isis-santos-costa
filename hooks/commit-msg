@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+msg_file="$1"
+subject=$(head -n 1 "$msg_file")
+
+case "$subject" in Merge\ *|Revert\ *|fixup!*|squash!*) exit 0;; esac
+
+grep -Eq '^(feat|fix|chore|refactor|style|docs|test|perf|ci|build)(\([a-z0-9_./-]+\))?!?: .*[^.]$' <<< "$subject" || {
+  echo "Invalid commit message format: '$subject'" >&2; exit 1; }
+
+if [ "${#subject}" -gt 50 ]; then
+  echo "Subject exceeds 50 chars (${#subject}): '$subject'" >&2; exit 1
+fi
+
+second=$(sed -n '2p' "$msg_file")
+if [ -n "$second" ] && [[ "$second" != \#* ]]; then
+  echo "Line 2 must be blank" >&2; exit 1
+fi
+
+awk 'NR > 2 && !/^#/ && !/http/ && length($0) > 72 {
+  printf "Body line %d exceeds 72 chars (%d)\n", NR, length($0) > "/dev/stderr"; bad=1 }
+  END { exit bad }' "$msg_file"
