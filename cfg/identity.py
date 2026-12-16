@@ -24,8 +24,9 @@ THEMES = { # Track A, Track B, Neutral
         bar   ='linear-gradient(180deg,#64748B,#334155)',
         ban_bg='linear-gradient(135deg,#F8FAFC 0%,#EEF2F7 100%)',
         line  ='#E2E8F0',     outer='#CBD5E1', shadow='0 1px 3px rgba(15,23,42,.10)',
-        warn  ='#A16207',   warn_bg='rgba(161,98,7,.10)', ok='#0F766E', ok_bg='rgba(15,118,110,.10)',
-        accent='#8E4F9F', accent_bg='rgba(142,79,159,.10)',
+        warn  ='#A16207',   warn_bg='rgba(161, 98,  7,.10)', ok='#0F766E', ok_bg='rgba(15,118,110,.10)',
+        accent='#8E4F9F', accent_bg='rgba(142, 79,159,.06)',
+        llm   ='#5B6CC9',    llm_bg='rgba( 91,108,201,.10)',
     ),
     'b': dict(
         head_bg='#07142A', head_fg='#C8A24A', muted_fg='#9FB0C8', rule='#C8A24A',
@@ -35,7 +36,8 @@ THEMES = { # Track A, Track B, Neutral
         ban_bg='linear-gradient(135deg,#0B1B33 0%,#07142A 100%)',
         line  ='#1E3354',     outer='#1E3354', shadow='0 4px 10px rgba(3,10,25,.35)',
         warn  ='#F2A38C',   warn_bg='rgba(242,163,140,.14)', ok='#7FD1C0', ok_bg='rgba(127,209,192,.14)',
-        accent='#C8A24A', accent_bg='rgba(200,162,74,.12)',
+        accent='#C8A24A', accent_bg='rgba(200,162, 74,.12)',
+        llm   ='#8FA2F5',    llm_bg='rgba(143,162,245,.10)',
     ),
     'n': dict(
         head_bg='#D5DEEA', head_fg='#14233B', muted_fg='#94A3B8', rule='#4A5B75',
@@ -44,8 +46,9 @@ THEMES = { # Track A, Track B, Neutral
         bar    ='linear-gradient(180deg,#6B7C95,#14233B)',
         ban_bg ='linear-gradient(135deg,#EAF0F7 0%,#DDE5F0 100%)',
         line  ='#C3CEDC',   outer='#C3CEDC', shadow='0 1px 3px rgba(15,23,42,.10)',
-        warn  ='#A16207',   warn_bg='rgba(161,98,7,.10)', ok='#0F766E', ok_bg='rgba(15,118,110,.10)',
-        accent='#8E4F9F', accent_bg='rgba(142,79,159,.10)',
+        warn  ='#A16207',   warn_bg='rgba(161, 98,  7,.10)', ok='#0F766E', ok_bg='rgba(15,118,110,.10)',
+        accent='#8E4F9F', accent_bg='rgba(142, 79,159,.06)',
+        llm   ='#5B6CC9',    llm_bg='rgba( 91,108,201,.10)',
     ),
 }
 
@@ -56,6 +59,7 @@ TRACK_CSS = '<style>' + ''.join(
     f"--bt:{t['ban_fg']};--bs:{t['ban_sub']};--bl:{t['ban_line']};--bsh:{t['shadow']};"
     f"--warn:{t['warn']};--warnbg:{t['warn_bg']};"
     f"--acc:{t['accent']};--accbg:{t['accent_bg']};"
+    f"--llm:{t['llm']};--llmbg:{t['llm_bg']};"
     f"}}"
     for k, t in THEMES.items()
 ) + """
@@ -120,6 +124,8 @@ TRACK_CSS = '<style>' + ''.join(
 .pill{font-size:.5em;font-weight:600;letter-spacing:.04em;color:var(--hfg);border:1px solid var(--ln);
       border-radius:999px;padding:.1em .7em;margin-left:.6em;vertical-align:middle;white-space:nowrap}
 .warn{color:var(--warn)!important}
+.llm{margin:1em 0;padding:.8em 1em;border:1px solid var(--llm);border-radius:8px;background:var(--llmbg)}
+.llm .by{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--llm);margin-bottom:.4em}
 </style>"""
 
 display(HTML(TRACK_CSS))
