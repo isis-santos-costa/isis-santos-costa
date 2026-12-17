@@ -126,6 +126,10 @@ TRACK_CSS = '<style>' + ''.join(
 .warn{color:var(--warn)!important}
 .llm{margin:1em 0;padding:.8em 1em;border:1px solid var(--llm);border-radius:8px;background:var(--llmbg)}
 .llm .by{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--llm);margin-bottom:.4em}
+.tests-log{margin:.5em 0 0;padding:.8em 1em;max-height:420px;overflow:auto;border-radius:6px;
+           background:#0D1117!important;color:#C9D1D9!important;border:1px solid #30363D;
+           color-scheme: dark;
+           font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 </style>"""
 
 display(HTML(TRACK_CSS))
