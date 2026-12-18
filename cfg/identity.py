@@ -9,9 +9,6 @@ IX = dict(
     bg='#EAF0F7', fg='#14233B', muted='#4A5B75', head_bg='#D5DEEA', head_fg='#14233B', line='#C3CEDC', link='#1D4ED8'
 )
 
-# --- libraries ---
-from IPython.display import HTML, display
-
 # overall .................................................................................................
 
 FONT = "system-ui,-apple-system,'Segoe UI',sans-serif"
@@ -126,6 +123,10 @@ TRACK_CSS = '<style>' + ''.join(
 .warn{color:var(--warn)!important}
 .llm{margin:1em 0;padding:.8em 1em;border:1px solid var(--llm);border-radius:8px;background:var(--llmbg)}
 .llm .by{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--llm);margin-bottom:.4em}
+.unit-tests-log{margin:.5em 0 0;padding:.8em 1em;max-height:420px;overflow:auto;border-radius:6px;
+           background:#0D1117!important;color:#C9D1D9!important;border:1px solid #30363D;color-scheme:dark;
+           white-space:pre-wrap;overflow-wrap:anywhere;
+           font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.unit-tests-ok{color:#3fb950;font-weight:600;}
+.unit-tests-fail{color:#f85149;font-weight: 600;}
 </style>"""
-
-display(HTML(TRACK_CSS))
